@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Registro de Usuarios</title>
+
+    <link rel="stylesheet" th:href="@{/css/bootstrap.min.css}">
+ <!--   <link rel="stylesheet" type="text/css" th:href="@{/css/Estilos.css}">-->
+</head>
+<body>
+    <div class="container">
+        <h1>Registro de Usuarios</h1>
+        <form th:action="@{/insertUsua}" method="POST">
+            <div class="form-group">
+                <label for="nomUsuario">Nombre:</label>
+                <input type="text" id="nomUsuario" name="nomUsuario" placeholder="Ej. Juan Pérez" required>
+            </div>
+            <div class="form-group">
+                <label for="documento">Documento:</label>
+                <input type="text" id="documento" name="documento" placeholder="Ej. 12345678" required>
+            </div>
+            <div class="form-group">
+                <label for="Correo">Correo:</label>
+                <input type="email" id="Correo" name="correo" placeholder="Ej. juanperez@correo.com" required>
+            </div>
+            <div class="form-group">
+                <label for="Contraseña">Contraseña:</label>
+                <input type="password" id="password" name="password" placeholder="Ej. 12345678abcd" required>
+            </div>
+            <div class="form-group">
+                <label for="telefono">Teléfono:</label>
+                <input type="tel" id="telefono" name="telefono" placeholder="Ej. 1234567890" required>
+            </div>
+            <div class="form-group">
+                <label for="cargo">Cargo:</label>
+<!----------------------------------------------------------------------------------------------------->
+                <select id="cargo" name="cargo.idCargo" required>
+                    <option th:each="vCargo : ${cargos}"
+                            th:value="${vCargo.idCargo}"
+                            th:text="${vCargo.nomCargo}">
+                    </option>
+                </select>
+<!-----------------------------------------------------------------------------------------------------
+                <select id="cargo" name="cargo" required>
+                    <option value="">Seleccione un cargo</option>
+                    <option value="Administrador">Administrador</option>
+                    <option value="Empleado">Empleado</option>
+                    
+                </select>
+            -->
+            </div>
+            <div class="button-container">
+                <button class="button" type="submit">Agregar Usuario</button>
+            </div>
+            <div class="button-container">
+                <a th:href="@{/listUsuarios}" class="button">Volver</a>
+            </div>
+        </form>
+        
+        
+        
+    </div>
+    <script th:src="@{/js/bootstrap.bundle.min.js}"></script>
+</body>
+</html>

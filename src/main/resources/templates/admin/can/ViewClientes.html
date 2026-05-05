@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+
+<head>
+	<meta charset="UTF-8">
+	<meta name="viewport" content="width=device-width, initial-scale=1.0">
+	<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+		integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+	<link rel="stylesheet" type="text/css" th:href="@{/css/Estilos.css}">
+	<title>Administar Clientes</title>
+</head>
+
+<body>
+	<div id="divTitulo">
+		<h1 >Gestionar Clientes</h1>
+		<a th:href="@{/addCliente}" class="btn btn-outline-success">Agregar Cliente</a>
+
+		<table class="table table-striped">
+		<!--<a th:href="@{/addCandidate}"><button type="button" class="btn btn-outline-success">Agregar
+			Candidato</button></a>-->
+			<thead>
+				<tr> 
+					<th scope="col">Id Cliente</th>
+					<th scope="col">Documento</th>
+					<th scope="col">Nombre</th>
+					<th scope="col">Telefono</th>
+					<th scope="col">Dirección</th>
+				</tr>
+			</thead>
+			<tbody>
+				<tr th:each="vClientes : ${cliente}">
+					<td><font th:text="${vClientes.idCliente}"></font></td>
+					<td><font th:text="${vClientes.documento}"></font></td>
+					<td><font th:text="${vClientes.nomCliente}"></font></td>
+					<td><font th:text="${vClientes.telefono}"></font></td>
+					<td><font th:text="${vClientes.direccion}"></font></td>
+					<td>
+                        <a th:href="@{/deleteCliente/{id}(id=${vClientes.idCliente})}" onclick="return confirm('¿Seguro que quieres eliminar este Cliente?')">Eliminar</a>
+                    </td>
+					<td>
+						<a th:href="@{/editCliente/{id}(id=${vClientes.idCliente})}">Editar</a>
+						
+					</td>
+				</tr>
+			</tbody>
+		</table>
+	</div>
+</body>
+
+</html>

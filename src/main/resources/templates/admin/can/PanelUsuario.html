@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="es" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <link rel="stylesheet" type="text/css" th:href="@{/css/PanelUsuario.css}">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Panel Administrativo</title>
+</head>
+<body>
+    <header class="header">
+        <div class="logo-container">
+            <div class="logo-square">
+                <span class="logo-number">1</span>
+            </div>
+            <h1 class="logo-text">
+                <span th:if="${session.usuarioRol == 'Administrador'}">Bienvenido Administrador, </span>
+                <span th:if="${session.usuarioRol == 'Empleado'}">Bienvenido Trabajador, </span>
+                <span th:text="${session.usuarioNombre}"></span>
+            </h1>
+        </div>
+        <nav class="nav-menu">
+           <!-- <a th:href="@{/PanelAdmin}" class="nav-link">Inicio</a>
+            <a th:href="@{/listActivos}" class="nav-link">Activos</a>
+            <a th:href="@{/listClientes}" class="nav-link">Clientes</a>
+            <a th:href="@{/listAlquileres}" class="nav-link">Alquileres</a>
+            <a th:href="@{/listUsuarios}" class="nav-link">Empleados</a>-->
+            <a th:href="@{/logout}" class="nav-link">Cerrar Sesión</a>
+        </nav>
+    </header>
+    
+    <h2 class="main-title">Panel de Administración</h2>
+    
+    <div class="card-container">
+        <a th:href="@{/listActivos}">
+            <div class="card card-1">
+                <img th:src="@{/images/activos.webp}" alt="Activos" class="card-image" />
+                <div class="card-content">
+                    <p class="card-subtitle">Administrar</p>
+                    <h3 class="card-title">Activos</h3>
+                </div>
+                <div class="arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M13.172 12l-4.586-4.586a1 1 0 011.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L13.172 12z"/>
+                    </svg>
+                </div>
+            </div>
+        </a>
+        
+        <a th:href="@{/listCliente}">
+            <div class="card card-2">
+                <img th:src="@{/images/clientes.webp}" alt="Clientes" class="card-image" />
+                <div class="card-content">
+                    <p class="card-subtitle">Administrar</p>
+                    <h3 class="card-title">Clientes</h3>
+                </div>
+                <div class="arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M13.172 12l-4.586-4.586a1 1 0 011.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L13.172 12z"/>
+                    </svg>
+                </div>
+            </div>
+        </a>
+        
+        <a th:href="@{/listAlquileres}">
+            <div class="card card-3">
+                <img th:src="@{/images/alquileres.webp}" alt="Alquileres" class="card-image" />
+                <div class="card-content">
+                    <p class="card-subtitle">Administrar</p>
+                    <h3 class="card-title">Alquileres</h3>
+                </div>
+                <div class="arrow">
+                    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24">
+                        <path d="M13.172 12l-4.586-4.586a1 1 0 011.414-1.414l5 5a1 1 0 010 1.414l-5 5a1 1 0 01-1.414-1.414L13.172 12z"/>
+                    </svg>
+                </div>
+            </div>
+        </a>
+        
+       
+    </div>
+</body>
+</html>
